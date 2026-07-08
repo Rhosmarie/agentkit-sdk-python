@@ -1,0 +1,232 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "a8da33080dccf7f8b1848539423c95ed30553c47",
+  "prompts": {},
+  "humans": {
+    "h_109b1ff55ecf1c": {
+      "author": "lixuefei.nice <lixuefei.nice@bytedance.com>"
+    }
+  },
+  "attestation_metadata": {},
+  "remote_transcripts": {
+    "s_0627635708f768": {
+      "tool": "trae",
+      "conversation_id": "6a4688ad168ebb19b92fa6a4",
+      "session_id": "6a4688ad168ebb19b92fa6a4",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_0627635708f768::t_babd4594dfecf7": {
+      "tool": "trae",
+      "conversation_id": "6a4688ad168ebb19b92fa6a4",
+      "session_id": "6a4688ad168ebb19b92fa6a4",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_0627635708f768::t_d57a4a68ab63a7": {
+      "tool": "trae",
+      "conversation_id": "6a4688ad168ebb19b92fa6a4",
+      "session_id": "6a4688ad168ebb19b92fa6a4",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_0627635708f768::t_eac8bb5ad8fd24": {
+      "tool": "trae",
+      "conversation_id": "6a4688ad168ebb19b92fa6a4",
+      "session_id": "6a4688ad168ebb19b92fa6a4",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_62ab4306f0ab17": {
+      "tool": "trae",
+      "conversation_id": "6a4234ad168ebb19b92f9d1c",
+      "session_id": "6a4234ad168ebb19b92f9d1c",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_62ab4306f0ab17::t_09c6c35262c769": {
+      "tool": "trae",
+      "conversation_id": "6a4234ad168ebb19b92f9d1c",
+      "session_id": "6a4234ad168ebb19b92f9d1c",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_62ab4306f0ab17::t_1d2d7e004a9347": {
+      "tool": "trae",
+      "conversation_id": "6a4234ad168ebb19b92f9d1c",
+      "session_id": "6a4234ad168ebb19b92f9d1c",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_62ab4306f0ab17::t_5fd3b98b04d3a1": {
+      "tool": "trae",
+      "conversation_id": "6a4234ad168ebb19b92f9d1c",
+      "session_id": "6a4234ad168ebb19b92f9d1c",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_62ab4306f0ab17::t_6fa75d01ddaa01": {
+      "tool": "trae",
+      "conversation_id": "6a4234ad168ebb19b92f9d1c",
+      "session_id": "6a4234ad168ebb19b92f9d1c",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_62ab4306f0ab17::t_72b397d5d76112": {
+      "tool": "trae",
+      "conversation_id": "6a4234ad168ebb19b92f9d1c",
+      "session_id": "6a4234ad168ebb19b92f9d1c",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_62ab4306f0ab17::t_80312909167888": {
+      "tool": "trae",
+      "conversation_id": "6a4234ad168ebb19b92f9d1c",
+      "session_id": "6a4234ad168ebb19b92f9d1c",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_62ab4306f0ab17::t_8ef85779de5961": {
+      "tool": "trae",
+      "conversation_id": "6a4234ad168ebb19b92f9d1c",
+      "session_id": "6a4234ad168ebb19b92f9d1c",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_62ab4306f0ab17::t_b1184e360ca12c": {
+      "tool": "trae",
+      "conversation_id": "6a4234ad168ebb19b92f9d1c",
+      "session_id": "6a4234ad168ebb19b92f9d1c",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_62ab4306f0ab17::t_bbec6f77ca5ed5": {
+      "tool": "trae",
+      "conversation_id": "6a4234ad168ebb19b92f9d1c",
+      "session_id": "6a4234ad168ebb19b92f9d1c",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_62ab4306f0ab17::t_c361f2b14adfe5": {
+      "tool": "trae",
+      "conversation_id": "6a4234ad168ebb19b92f9d1c",
+      "session_id": "6a4234ad168ebb19b92f9d1c",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_62ab4306f0ab17::t_c410723d8267ae": {
+      "tool": "trae",
+      "conversation_id": "6a4234ad168ebb19b92f9d1c",
+      "session_id": "6a4234ad168ebb19b92f9d1c",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_ac207dbe59a371": {
+      "tool": "trae",
+      "conversation_id": "6a468c3e168ebb19b92fa733",
+      "session_id": "6a468c3e168ebb19b92fa733",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_ac207dbe59a371::t_04826532b3a78b": {
+      "tool": "trae",
+      "conversation_id": "6a468c3e168ebb19b92fa733",
+      "session_id": "6a468c3e168ebb19b92fa733",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_ac207dbe59a371::t_096474a8fd6dc1": {
+      "tool": "trae",
+      "conversation_id": "6a468c3e168ebb19b92fa733",
+      "session_id": "6a468c3e168ebb19b92fa733",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_ac207dbe59a371::t_0dfaa0c16e2050": {
+      "tool": "trae",
+      "conversation_id": "6a468c3e168ebb19b92fa733",
+      "session_id": "6a468c3e168ebb19b92fa733",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_ac207dbe59a371::t_17c2206a2a02a5": {
+      "tool": "trae",
+      "conversation_id": "6a468c3e168ebb19b92fa733",
+      "session_id": "6a468c3e168ebb19b92fa733",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_ac207dbe59a371::t_1962c2039e56f1": {
+      "tool": "trae",
+      "conversation_id": "6a468c3e168ebb19b92fa733",
+      "session_id": "6a468c3e168ebb19b92fa733",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_ac207dbe59a371::t_25b34abb31702f": {
+      "tool": "trae",
+      "conversation_id": "6a468c3e168ebb19b92fa733",
+      "session_id": "6a468c3e168ebb19b92fa733",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_ac207dbe59a371::t_542d58fce7d39b": {
+      "tool": "trae",
+      "conversation_id": "6a468c3e168ebb19b92fa733",
+      "session_id": "6a468c3e168ebb19b92fa733",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_ac207dbe59a371::t_589933846fadd3": {
+      "tool": "trae",
+      "conversation_id": "6a468c3e168ebb19b92fa733",
+      "session_id": "6a468c3e168ebb19b92fa733",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_ac207dbe59a371::t_6ae3a28f28f966": {
+      "tool": "trae",
+      "conversation_id": "6a468c3e168ebb19b92fa733",
+      "session_id": "6a468c3e168ebb19b92fa733",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_ac207dbe59a371::t_76b508c5a44e7b": {
+      "tool": "trae",
+      "conversation_id": "6a468c3e168ebb19b92fa733",
+      "session_id": "6a468c3e168ebb19b92fa733",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_ac207dbe59a371::t_8a500754bb1562": {
+      "tool": "trae",
+      "conversation_id": "6a468c3e168ebb19b92fa733",
+      "session_id": "6a468c3e168ebb19b92fa733",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_ac207dbe59a371::t_8e06c468a625fa": {
+      "tool": "trae",
+      "conversation_id": "6a468c3e168ebb19b92fa733",
+      "session_id": "6a468c3e168ebb19b92fa733",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_ac207dbe59a371::t_ca4d8e2637f896": {
+      "tool": "trae",
+      "conversation_id": "6a468c3e168ebb19b92fa733",
+      "session_id": "6a468c3e168ebb19b92fa733",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_ac207dbe59a371::t_f0033f9000d1f2": {
+      "tool": "trae",
+      "conversation_id": "6a468c3e168ebb19b92fa733",
+      "session_id": "6a468c3e168ebb19b92fa733",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# All-in-one sandbox image
+# Usage:
+#   1. Add system, Python, Node.js, or browser dependencies below as needed.
+#   2. agentkit sandbox build --dockerfile __SANDBOX_DOCKERFILE_NAME__
+
+FROM enterprise-cn-shanghai-cn-shanghai.cr.volces.com/vefaas-public/all-in-one-sandbox:1.0.0.159
+
+# Example:
+# RUN python -m pip install --no-cache-dir pandas==2.2.3

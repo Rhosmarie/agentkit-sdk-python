@@ -36,22 +36,42 @@ def test_init_package_writes_default_template(monkeypatch, tmp_path):
     assert "Base image + npm package installation" in content
     assert "agentkit sandbox build --dockerfile Dockerfile.install-package" in content
     assert (
-        "FROM enterprise-public-cn-beijing.cr.volces.com/vefaas-public/code-cli:0.0.7"
+        "enterprise-public-cn-beijing.cr.volces.com/vefaas-public/code-cli:0.0.7"
         in content
     )
     assert "is-even@1.0.0" in content
+
+
+def test_init_code_writes_default_template(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    result = runner.invoke(
+        sandbox_app,
+        ["init", "--template", "code"],
+    )
+
+    assert result.exit_code == 0
+    assert "Dockerfile template 'code' written to Dockerfile.code-sandbox" in (
+        result.output
+    )
+    content = open("Dockerfile.code-sandbox", encoding="utf-8").read()
+    assert "agentkit sandbox build --dockerfile Dockerfile.code-sandbox" in content
+    assert (
+        "enterprise-public-cn-beijing.cr.volces.com/vefaas-public/code-cli:0.0.7"
+        in content
+    )
 
 
 def test_init_package_writes_custom_output_path(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
     result = runner.invoke(
         sandbox_app,
-        ["init", "--template", "package", "-o", "./Dockerfile"],
+        ["init", "--template", "code", "-o", "./Dockerfile"],
     )
 
     assert result.exit_code == 0
     content = open("Dockerfile", encoding="utf-8").read()
     assert 'ENV PATH="/opt/nodejs/22/bin:${PATH}"' in content
+    assert "agentkit sandbox build --dockerfile Dockerfile" in content
 
 
 def test_init_refuses_to_overwrite_without_force(monkeypatch, tmp_path):
@@ -98,12 +118,57 @@ def test_init_skill_writes_default_template(monkeypatch, tmp_path):
     )
 
     assert result.exit_code == 0
-    assert "Dockerfile template 'skill' written to Dockerfile.install-skills" in (
+    assert "Dockerfile template 'skill' written to Dockerfile.skill-sandbox" in (
         result.output
     )
-    content = open("Dockerfile.install-skills", encoding="utf-8").read()
-    assert "Base image + local Codex skills" in content
-    assert "agentkit skills init <skill-name> --path ./skills" in content
+    content = open("Dockerfile.skill-sandbox", encoding="utf-8").read()
+    assert "All-in-one sandbox image" in content
+    assert "agentkit sandbox build --dockerfile Dockerfile.skill-sandbox" in content
+    assert (
+        "enterprise-cn-shanghai-cn-shanghai.cr.volces.com/vefaas-public/"
+        "agentkit-skills:1.0.5"
+        in content
+    )
+
+
+def test_init_skills_writes_default_template(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    result = runner.invoke(
+        sandbox_app,
+        ["init", "--template", "skills"],
+    )
+
+    assert result.exit_code == 0
+    assert "Dockerfile template 'skills' written to Dockerfile.skill-sandbox" in (
+        result.output
+    )
+    content = open("Dockerfile.skill-sandbox", encoding="utf-8").read()
+    assert "agentkit sandbox build --dockerfile Dockerfile.skill-sandbox" in content
+    assert (
+        "enterprise-cn-shanghai-cn-shanghai.cr.volces.com/vefaas-public/"
+        "agentkit-skills:1.0.5"
+        in content
+    )
+
+
+def test_init_code_install_skills_writes_default_template(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    result = runner.invoke(
+        sandbox_app,
+        ["init", "--template", "code-install-skills"],
+    )
+
+    assert result.exit_code == 0
+    assert (
+        "Dockerfile template 'code-install-skills' written to "
+        "Dockerfile.code-sandbox.install-skills"
+        in result.output
+    )
+    content = open("Dockerfile.code-sandbox.install-skills", encoding="utf-8").read()
+    assert (
+        "agentkit sandbox build --dockerfile Dockerfile.code-sandbox.install-skills"
+        in content
+    )
     assert 'ENV CODEX_HOME="/home/gem/.codex"' in content
     assert "COPY skills/ /home/gem/.codex/skills/" in content
 
@@ -121,11 +186,37 @@ def test_init_web_server_writes_default_template(monkeypatch, tmp_path):
     )
     content = open("Dockerfile.web-server", encoding="utf-8").read()
     assert "Base image + nginx route + local server" in content
+    assert (
+        "enterprise-public-cn-beijing.cr.volces.com/vefaas-public/code-cli:0.0.7"
+        in content
+    )
+    assert "agentkit sandbox build --dockerfile Dockerfile.web-server" in content
     assert 'ENV PUBLIC_PORT="8080"' in content
     assert 'ENV APP_PORT="8000"' in content
     assert "location /app/" in content
     assert "proxy_pass http://127.0.0.1:8000/" in content
     assert "nginx -g 'daemon off;'" in content
+
+
+def test_init_aio_writes_default_template(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    result = runner.invoke(
+        sandbox_app,
+        ["init", "--template", "aio"],
+    )
+
+    assert result.exit_code == 0
+    assert "Dockerfile template 'aio' written to Dockerfile.aio-sandbox" in (
+        result.output
+    )
+    content = open("Dockerfile.aio-sandbox", encoding="utf-8").read()
+    assert "All-in-one sandbox image" in content
+    assert "agentkit sandbox build --dockerfile Dockerfile.aio-sandbox" in content
+    assert (
+        "enterprise-cn-shanghai-cn-shanghai.cr.volces.com/vefaas-public/"
+        "all-in-one-sandbox:1.0.0.159"
+        in content
+    )
 
 
 def test_init_unknown_template_exits_with_clear_error():
@@ -136,6 +227,7 @@ def test_init_unknown_template_exits_with_clear_error():
 
     assert result.exit_code == 1
     assert (
-        "Unknown Dockerfile template 'missing'. Valid templates: package, skill, web-server"
+        "Unknown Dockerfile template 'missing'. Valid templates: aio, skill, code, "
+        "code-install-package, code-install-skills, code-web-server"
         in result.output
     )

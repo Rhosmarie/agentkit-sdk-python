@@ -38,24 +38,69 @@ _TEMPLATE_ROOT = (
     Path(__file__).resolve().parents[2] / "resources" / "templates" / "sandbox"
 )
 
+_PRIMARY_TEMPLATE_NAMES = (
+    "aio",
+    "skill",
+    "code",
+    "code-install-package",
+    "code-install-skills",
+    "code-web-server",
+)
+
 _AVAILABLE_TEMPLATES: dict[str, DockerfileTemplate] = {
-    "package": DockerfileTemplate(
-        name="package",
-        resource_path="Dockerfile.install-package",
-        default_output="Dockerfile.install-package",
-        description="Base code-cli image with additional npm packages installed.",
+    "aio": DockerfileTemplate(
+        name="aio",
+        resource_path="Dockerfile.aio-sandbox",
+        default_output="Dockerfile.aio-sandbox",
+        description="All-in-one sandbox image.",
     ),
     "skill": DockerfileTemplate(
         name="skill",
-        resource_path="Dockerfile.install-skills",
-        default_output="Dockerfile.install-skills",
-        description="Base code-cli image with local Codex skills copied in.",
+        resource_path="Dockerfile.skill-sandbox",
+        default_output="Dockerfile.skill-sandbox",
+        description="Skills sandbox image.",
+    ),
+    "skills": DockerfileTemplate(
+        name="skills",
+        resource_path="Dockerfile.skill-sandbox",
+        default_output="Dockerfile.skill-sandbox",
+        description="Skills sandbox image.",
+    ),
+    "code": DockerfileTemplate(
+        name="code",
+        resource_path="Dockerfile.code-sandbox.install-package",
+        default_output="Dockerfile.code-sandbox",
+        description="Code sandbox image with additional npm packages installed.",
+    ),
+    "code-install-package": DockerfileTemplate(
+        name="code-install-package",
+        resource_path="Dockerfile.code-sandbox.install-package",
+        default_output="Dockerfile.code-sandbox.install-package",
+        description="Code sandbox image with additional npm packages installed.",
+    ),
+    "code-install-skills": DockerfileTemplate(
+        name="code-install-skills",
+        resource_path="Dockerfile.code-sandbox.install-skills",
+        default_output="Dockerfile.code-sandbox.install-skills",
+        description="Code sandbox image with local Codex skills copied in.",
+    ),
+    "code-web-server": DockerfileTemplate(
+        name="code-web-server",
+        resource_path="Dockerfile.code-sandbox.web-server",
+        default_output="Dockerfile.code-sandbox.web-server",
+        description="Code sandbox image with nginx routing to a local server.",
+    ),
+    "package": DockerfileTemplate(
+        name="package",
+        resource_path="Dockerfile.code-sandbox.install-package",
+        default_output="Dockerfile.install-package",
+        description="Legacy alias for code-install-package.",
     ),
     "web-server": DockerfileTemplate(
         name="web-server",
-        resource_path="Dockerfile.web-server",
+        resource_path="Dockerfile.code-sandbox.web-server",
         default_output="Dockerfile.web-server",
-        description="Base code-cli image with nginx routing to a local server.",
+        description="Legacy alias for code-web-server.",
     ),
 }
 
@@ -64,7 +109,7 @@ def _resolve_template(template: str) -> DockerfileTemplate:
     normalized = (template or "").strip()
     if normalized in _AVAILABLE_TEMPLATES:
         return _AVAILABLE_TEMPLATES[normalized]
-    valid = ", ".join(_AVAILABLE_TEMPLATES.keys())
+    valid = ", ".join(_PRIMARY_TEMPLATE_NAMES)
     error(f"Unknown Dockerfile template '{template}'. Valid templates: {valid}")
 
 
@@ -75,6 +120,17 @@ def _read_template_file(template: DockerfileTemplate) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def _render_template_content(content: str, output_name: str) -> str:
+    for dockerfile_name in (
+        "__SANDBOX_DOCKERFILE_NAME__",
+        "Dockerfile.install-package",
+        "Dockerfile.install-skills",
+        "Dockerfile.web-server",
+    ):
+        content = content.replace(dockerfile_name, output_name)
+    return content
+
+
 def init_command(
     template: str = typer.Option(
         "package",
@@ -82,7 +138,9 @@ def init_command(
         "-t",
         help=(
             "Dockerfile template to generate. Available: "
-            f"{', '.join(_AVAILABLE_TEMPLATES.keys())}."
+            f"{', '.join(_PRIMARY_TEMPLATE_NAMES)}. "
+            "Legacy aliases: package, web-server. "
+            "Also accepts skills as an alias for skill."
         ),
     ),
     output: Optional[Path] = typer.Option(
@@ -107,7 +165,9 @@ def init_command(
         error(f"{output_path} already exists. Use --force to overwrite it.")
 
     try:
-        content = _read_template_file(selected)
+        content = _render_template_content(
+            _read_template_file(selected), output_path.name
+        )
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(content, encoding="utf-8")
 
